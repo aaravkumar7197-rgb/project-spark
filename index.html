@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Spark - Learn Differently</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f3ff;color:#242044}
+header{background:linear-gradient(120deg,#673de6,#a855f7);color:white;text-align:center;padding:28px 15px}
+header h1{font-size:32px;margin:5px}
+header p{margin:8px}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;background:white;padding:12px;position:sticky;top:0}
+button{border:0;border-radius:10px;padding:11px 15px;background:#7045e8;color:white;font-size:15px;cursor:pointer}
+nav button{background:#eee9ff;color:#5030ae}
+button:hover{opacity:.85}
+main{max-width:850px;margin:22px auto;padding:0 14px}
+.card{background:white;padding:22px;border-radius:16px;margin-bottom:16px;box-shadow:0 3px 14px #ddd}
+h2{color:#6039c8}
+.hidden{display:none}
+input,select{width:100%;padding:13px;margin:10px 0;border:1px solid #ccc;border-radius:9px;font-size:16px}
+.lesson{background:#f3efff;padding:14px;border-radius:10px;margin:10px 0}
+.answer{display:block;width:100%;margin:8px 0;background:#eee9ff;color:#39247e;text-align:left}
+#result{line-height:1.7;white-space:pre-line}
+footer{text-align:center;padding:25px;color:#777}
+</style>
+</head>
+<body>
+
+<header>
+<h1>✨ PROJECT SPARK</h1>
+<p>Learn Differently. Think Brighter. Grow Smarter.</p>
+</header>
+
+<nav>
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('learn')">Learn</button>
+<button onclick="showPage('quiz')">Quiz</button>
+<button onclick="showPage('progress')">Progress</button>
+<button onclick="showPage('explain')">Explain It Differently</button>
+</nav>
+
+<main>
+
+<section id="home" class="page">
+<div class="card">
+<h2>Welcome to Project Spark!</h2>
+<p>A learning space where difficult topics become easier and studying becomes interesting.</p>
+<h3>What can you do here?</h3>
+<div class="lesson">📚 Learn interesting topics</div>
+<div class="lesson">🧠 Test yourself with quizzes</div>
+<div class="lesson">📈 Track your learning progress</div>
+<div class="lesson">💡 Understand topics in different ways</div>
+<button onclick="showPage('learn')">Start Learning</button>
+</div>
+</section>
+
+<section id="learn" class="page hidden">
+<div class="card">
+<h2>📚 Learning Zone</h2>
+<p>Choose a topic to start learning.</p>
+<div class="lesson">
+<h3>Mathematics: Fractions</h3>
+<p>A fraction represents a part of a whole.</p>
+<button onclick="showPage('explain');document.getElementById('topic').value='fractions';explainTopic()">Explore</button>
+</div>
+<div class="lesson">
+<h3>Science: Photosynthesis</h3>
+<p>Plants make their own food using sunlight.</p>
+<button onclick="showPage('explain');document.getElementById('topic').value='photosynthesis';explainTopic()">Explore</button>
+</div>
+<div class="lesson">
+<h3>Science: Gravity</h3>
+<p>Gravity is the force that attracts objects toward each other.</p>
+<button onclick="showPage('explain');document.getElementById('topic').value='gravity';explainTopic()">Explore</button>
+</div>
+</div>
+</section>
+
+<section id="quiz" class="page hidden">
+<div class="card">
+<h2>🧠 Quick Quiz</h2>
+<p id="question">What is 2 + 2?</p>
+<div id="answers"></div>
+<p id="feedback"></p>
+<button onclick="nextQuestion()">Next Question</button>
+</div>
+</section>
+
+<section id="progress" class="page hidden">
+<div class="card">
+<h2>📈 Your Progress</h2>
+<p>Quiz questions attempted: <b id="attempts">0</b></p>
+<p>Correct answers: <b id="correct">0</b></p>
+<p>Keep learning and improving every day!</p>
+</div>
+</section>
+
+<section id="explain" class="page hidden">
+<div class="card">
+<h2>💡 Explain It Differently</h2>
+<p>Having trouble understanding a topic? Choose how you want it explained.</p>
+<label for="topic">Enter your topic:</label>
+<input id="topic" placeholder="Example: Gravity, Fractions, Photosynthesis">
+<label for="style">Choose your explanation style:</label>
+<select id="style">
+<option value="simple">Explain in simple words</option>
+<option value="example">Explain with an everyday example</option>
+<option value="steps">Explain step by step</option>
+</select>
+<button onclick="explainTopic()">Explain My Topic</button>
+<div class="lesson" id="result" aria-live="polite">Your explanation will appear here.</div>
+</div>
+</section>
+
+</main>
+
+<footer>✨ Project Spark | Learn Differently, Grow Every Day</footer>
+
+<script>
+function showPage(page){
+ document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+ document.getElementById(page).classList.remove('hidden');
+ window.scrollTo(0,0);
+}
+
+const explanations={
+ fractions:{
+ simple:"A fraction shows a part of a whole. For example, 1/2 means one part out of two equal parts.",
+ example:"Imagine a pizza cut into 4 equal slices. If you eat 1 slice, you have eaten 1/4 of the pizza.",
+ steps:"1. Look at the bottom number. It tells how many equal parts there are.\n2. Look at the top number. It tells how many parts you have.\n3. Together they make a fraction."
+ },
+ gravity:{
+ simple:"Gravity is a force that pulls objects toward each other. Earth's gravity keeps us on the ground.",
+ example:"When you drop a ball, it falls toward the ground because Earth pulls it with gravity.",
+ steps:"1. Earth has gravity.\n2. Gravity pulls objects toward Earth.\n3. This is why dropped objects fall down."
+ },
+ photosynthesis:{
+ simple:"Photosynthesis is the process by which green plants make their own food using sunlight, water and carbon dioxide.",
+ example:"Think of a plant as a tiny food factory. Sunlight gives it the energy to prepare its food.",
+ steps:"1. Roots absorb water from the soil.\n2. Leaves take in carbon dioxide.\n3. Chlorophyll captures sunlight.\n4. The plant makes glucose and releases oxygen."
+ }
+};
+
+function explainTopic(){
+ const topic=document.getElementById('topic').value.trim().toLowerCase();
+ const style=document.getElementById('style').value;
+ const result=document.getElementById('result');
+ if(!topic){
+  result.textContent="Please enter a topic first.";
+  return;
+ }
+ const data=explanations[topic];
+ if(!data){
+  result.textContent="Sorry! This topic is not in our sample library yet. Try: Fractions, Gravity or Photosynthesis.";
+  return;
+ }
+ const headings={simple:"Simple Explanation",example:"Everyday Example",steps:"Step-by-Step Explanation"};
+ result.textContent=headings[style]+"\n\n"+data[style];
+}
+
+const questions=[
+ {q:"What is 2 + 2?",a:["3","4","5"],correct:1},
+ {q:"Which planet do we live on?",a:["Mars","Earth","Venus"],correct:1},
+ {q:"What do plants need for photosynthesis?",a:["Sunlight","Plastic","Sand only"],correct:0},
+ {q:"What is 1/2 equal to?",a:["One half","One whole","One fourth"],correct:0},
+ {q:"What force pulls objects toward Earth?",a:["Sound","Gravity","Light"],correct:1}
+];
+let current=0,attempts=0,correct=0,answered=false;
+
+function loadQuestion(){
+ answered=false;
+ document.getElementById('question').textContent=questions[current].q;
+ document.getElementById('feedback').textContent="";
+ const box=document.getElementById('answers');
+ box.innerHTML="";
+ questions[current].a.forEach((answer,index)=>{
+  const btn=document.createElement('button');
+  btn.textContent=answer;
+  btn.className="answer";
+  btn.onclick=()=>checkAnswer(index);
+  box.appendChild(btn);
+ });
+}
+function checkAnswer(index){
+ if(answered)return;
+ answered=true;
+ attempts++;
+ if(index===questions[current].correct){
+  correct++;
+  document.getElementById('feedback').textContent="🎉 Correct! Great job!";
+ }else{
+  document.getElementById('feedback').textContent="Good try! The correct answer is "+questions[current].a[questions[current].correct]+".";
+ }
+ document.getElementById('attempts').textContent=attempts;
+ document.getElementById('correct').textContent=correct;
+}
+function nextQuestion(){
+ current=(current+1)%questions.length;
+ loadQuestion();
+}
+loadQuestion();
+</script>
+</body>
+  </html>
+
+  
